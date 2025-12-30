@@ -16,17 +16,14 @@ unsigned long stateStartTime = 0;
 void setup() {
   Serial.begin(115200);
   
-  // PWM 설정
   ledcAttach(M1A_PIN, 1000, 8);
   ledcAttach(M1B_PIN, 1000, 8);
   stopMotor();
   
-  // 준비 완료 신호
   Serial.println("{\"type\":\"ready\"}");
 }
 
 void loop() {
-  // 시리얼 명령 수신
   if (Serial.available() > 0) {
     String cmd = Serial.readStringUntil('\n');
     cmd.trim();
@@ -38,10 +35,7 @@ void loop() {
     }
   }
   
-  // 점검 프로세스 실행
   updateInspection();
-  
-  // 상태 전송 (0.5초마다)
   static unsigned long lastStatusTime = 0;
   if (millis() - lastStatusTime >= 500) {
     sendStatus();
